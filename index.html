@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>윤규석 - 개인 소개</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .timeline-line {
+            position: relative;
+        }
+        
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+        
+        .timeline-dot {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- 네비게이션 -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl font-bold text-gray-800">윤규석</h1>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#about" class="text-gray-600 hover:text-blue-600 transition-colors">소개</a>
+                    <a href="#certificates" class="text-gray-600 hover:text-blue-600 transition-colors">자격증</a>
+                    <a href="#experience" class="text-gray-600 hover:text-blue-600 transition-colors">실습 경험</a>
+                    <a href="#contact" class="text-gray-600 hover:text-blue-600 transition-colors">연락처</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t">
+                <div class="flex flex-col space-y-2 pt-4">
+                    <a href="#about" class="text-gray-600 hover:text-blue-600 transition-colors py-2">소개</a>
+                    <a href="#certificates" class="text-gray-600 hover:text-blue-600 transition-colors py-2">자격증</a>
+                    <a href="#experience" class="text-gray-600 hover:text-blue-600 transition-colors py-2">실습 경험</a>
+                    <a href="#contact" class="text-gray-600 hover:text-blue-600 transition-colors py-2">연락처</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <section class="gradient-bg text-white pt-24 pb-16">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="fade-in">
+                <!-- 프로필 이미지 (SVG 아바타) -->
+                <div class="w-32 h-32 mx-auto mb-8 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                    <svg class="w-20 h-20 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">안녕하세요!</h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">저는 윤규석입니다</p>
+                <a href="#about" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                    더 알아보기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 소개 섹션 -->
+    <section id="about" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="fade-in text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">나의 소개</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <!-- 일러스트레이션 -->
+                    <div class="bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl p-8 text-center">
+                        <svg class="w-48 h-48 mx-auto text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        <p class="text-gray-600 mt-4 font-medium">열정과 전문성을 갖춘</p>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">안녕하세요, 저는 윤규석입니다</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        새로운 것을 배우고 도전하는 것을 좋아하는 윤규석입니다. 
+                        저는 스마트IT과이지만 조리쪽에도 관심이있어 현대그린푸드에 지원하여 면접을보고 
+                        현대그린푸드에서 3개월간 실습을 통해 실무 경험을 쌓았으며, 지속적인 성장을 위해 노력하고 있습니다.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        엑셀을 활용한 데이터 분석과 관리에 능숙합니다. 
+                        체계적이고 효율적인 업무 처리를 추구하며, 실무에서 배운 경험을 바탕으로 더 나은 결과를 만들어내는 것이 목표입니다.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">데이터 분석</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">엑셀 활용</span>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">실무 경험</span>
+                        <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium">업무 효율화</span>
+                        <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">푸드서비스</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 자격증 섹션 -->
+    <section id="certificates" class="py-16 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="fade-in text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">자격증</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-4"></div>
+                <p class="text-gray-600">전문성을 인정받은 자격증들입니다</p>
+            </div>
+            
+            <div class="flex justify-center">
+                <div class="fade-in bg-white rounded-xl p-8 card-hover max-w-md">
+                    <div class="w-20 h-20 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 text-center">ITQ 엑셀 A등급</h3>
+                    <p class="text-gray-600 mb-4 text-center">취득 완료</p>
+                    <p class="text-sm text-gray-500 leading-relaxed text-center">
+                        ITQ 엑셀 자격증을 통해 엑셀을 활용한 데이터 처리 및 분석 능력을 인정받았습니다. 다양한 함수와 수식을 활용하여 자료를 체계적으로 분석하고, 차트와 표를 작성하여 시각적으로 표현하는 능력을 갖추고 있습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 실습 경험 섹션 -->
+    <section id="experience" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="fade-in text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">실습 경험</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-4"></div>
+                <p class="text-gray-600">실무에서 쌓은 소중한 경험입니다</p>
+            </div>
+            
+            <div class="flex justify-center">
+                <div class="fade-in bg-gray-50 rounded-xl p-8 card-hover max-w-2xl">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-6 mt-2 flex-shrink-0">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <h3 class="text-2xl font-bold text-gray-800">현대그린푸드 FS 실습</h3>
+                                <span class="text-blue-600 font-medium">3개월</span>
+                            </div>
+                            <p class="text-gray-600 font-medium mb-4">푸드서비스 부문 실습생</p>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                현대그린푸드에서 3개월간 푸드서비스(FS) 부문 실습을 진행했습니다. 
+                                실무 환경에서 데이터 관리, 업무 프로세스 이해, 팀워크 등을 경험하며 
+                                실제 업무에 필요한 역량을 기를 수 있었습니다.
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4 mb-6">
+                                <div class="bg-white rounded-lg p-4">
+                                    <h4 class="font-semibold text-gray-800 mb-2">주요 업무</h4>
+                                    <ul class="text-sm text-gray-600 space-y-1">
+                                        <li>• 업무 프로세스 학습</li>
+                                        <li>• 팀 협업 프로젝트 참여</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white rounded-lg p-4">
+                                    <h4 class="font-semibold text-gray-800 mb-2">습득 역량</h4>
+                                    <ul class="text-sm text-gray-600 space-y-1">
+                                        <li>• 실무 환경 적응력</li>
+                                        <li>• 업무 효율성 향상</li>
+                                        <li>• 커뮤니케이션 스킬</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">푸드서비스</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium">데이터 관리</span>
+                                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-medium">팀워크</span>
+                                <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-medium">실무 경험</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 연락처 섹션 -->
+    <section id="contact" class="py-16 gradient-bg text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="fade-in text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">연락처</h2>
+                <div class="w-20 h-1 bg-white/30 mx-auto mb-4"></div>
+                <p class="text-white/90">언제든지 연락주세요!</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+                <div class="fade-in text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">전화</h3>
+                    <p class="text-white/80">010-4923-9570</p>
+                </div>
+                
+                <div class="fade-in text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">이메일</h3>
+                    <p class="text-white/80">yung04240528@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="fade-in text-center mt-12">
+                <p class="text-white/90 mb-6">새로운 기회나 협업에 대해 이야기하고 싶으시다면 언제든 연락주세요!</p>
+                <a href="mailto:yung04240528@gmail.com" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                    이메일 보내기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-gray-400">&copy; 2025 윤규석. 모든 권리 보유.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 스크롤 애니메이션
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 부드러운 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 모바일 메뉴
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 모바일 메뉴 링크 클릭 시 메뉴 닫기
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9881a8dc65df3268',t:'MTc1OTM4MTQ3My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
